@@ -1,0 +1,35 @@
+# cron-delegation-board — example config.
+# Copy to config.yaml and fill in your own values.
+# Every value below is an EXAMPLE, not a recommendation.
+
+# Path to the board file (example: tasks.jsonl). One JSON object
+# per line, append-only; this file is the single source of truth.
+board_file: tasks.jsonl
+
+# Path for the rendered Markdown snapshot (example: BOARD.md).
+# The snapshot is read-only: rendering never changes the board.
+snapshot_file: BOARD.md
+
+# Minutes a claim may sit without a done/failed report before
+# the sweep flags it as stale (example: 120).
+stale_minutes: 120
+
+# Fixed failure categories (example list — keep it fixed so
+# failures aggregate by category instead of drifting into
+# free text).
+categories:
+  - 超时
+  - 限流
+  - 登录失效
+  - 额度用完
+  - 脚本报错
+  - 证据缺失
+  - 其他
+
+# Cron jobs the supervisor watches (example ids only).
+jobs:
+  - cron_id: example-daily-job
+    # Example executor name.
+    claimed_by: example-executor
+  - cron_id: example-hourly-job
+    claimed_by: example-executor
